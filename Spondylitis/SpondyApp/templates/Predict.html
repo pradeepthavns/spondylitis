@@ -1,0 +1,94 @@
+{% load static %}
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<title>Spondylitis Detection</title>
+<meta name="keywords" content="" />
+<meta name="Premium Series" content="" />
+<link href="{% static 'default.css' %}" rel="stylesheet" type="text/css" media="screen" />
+<script language="javascript">
+	function validate(formObj)
+	{
+	if(formObj.t1.value.length==0)
+	{
+	alert("Please upload test Image");
+	formObj.t1.focus();
+	return false;
+	}
+	return true;
+	}
+
+	</script>
+<style>
+body {
+  background-image: url("{% static 'images/back.jpg' %}");
+}
+</style>
+</head>
+<body>
+<!-- start header -->
+<div id="header">
+	<div id="logo">
+		<h1><span><center><font size="5" color="white"><br/>Spondylitis Detection Using Deep Learning Architecture</font>
+
+</center></span></h1>
+		
+	</div>
+	<div id="menu">
+		<ul>      
+     <li><a href="{% url 'LoadDataset' %}"><font size="3" color="white">Load & Process Spondy Dataset</a></li>
+	 <li><a href="{% url 'TrainModel' %}"><font size="3" color="white">Train Detection Model</a></li>
+	 <li><a href="{% url 'Predict' %}"><font size="3" color="white">Predict Spondylitis</a></li>
+	 <li><a href="{% url 'Recommend' %}"><font size="3" color="white">Recommendations</a></li>
+	 <li><a href="{% url 'index' %}"><font size="3" color="white">Logout</a></li>
+   </ul>     
+	</div>
+	
+</div>
+
+<div id="wrapper">
+	<!-- start page -->
+	<div id="page">
+		 
+		<!-- start content -->
+		<div id="content">
+		<div class="flower"><img src="{% static 'images/tra.jpg' %}" alt="" width="800" height="200" /></center></div>
+			<br/><br/>
+			<div class="flower"><center><h1>
+			<font size="" align="center">
+			Spondylitis Prediction Page</font><h1></div>
+			
+		
+			<center><font face="verdana" color="blue">{{ data|safe }}</center></font>
+		<br/>
+			<table align="center">
+			<form name="f1" method="post" action="{% url 'PredictAction' %}" enctype="multipart/form-data" OnSubmit="return validate(this)">
+	{% csrf_token %}
+<tr><td><font size="3" color="black">Upload&nbsp;Test&nbsp;Image</td><td><input type="file" name="t1" size="30"/></td></tr>
+
+</td></tr>
+
+</td></tr>
+<tr><td></td><td><input type="submit" value="Submit"></td>
+</td></tr></table>
+</form>
+			</table>
+			</center><br /><div class="post">
+				
+				<div class="entry">
+					
+				</div>
+			</div>
+		</div>
+		<!-- end content -->
+		<!-- start sidebars -->
+		
+		<!-- end sidebars -->
+		<div style="clear: both;">&nbsp;</div>
+	</div>
+	<!-- end page -->
+</div>
+</body>
+</html>
+
+
